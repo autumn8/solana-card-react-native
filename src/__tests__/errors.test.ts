@@ -1,22 +1,22 @@
 import { describe, it, expect } from 'vitest';
-import { SolanaCardError, UninitializedSecureChannelError, mapErrorCode, checkResponse } from '../solana/errors';
+import { TapiocaCardError, UninitializedSecureChannelError, mapErrorCode, checkResponse } from '../tapioca-card/errors';
 
-describe('SolanaCardError', () => {
+describe('TapiocaCardError', () => {
   it('stores statusWord, code, and message', () => {
-    const err = new SolanaCardError(0x9c06, 'SW_UNAUTHORIZED', 'PIN not verified');
+    const err = new TapiocaCardError(0x9c06, 'SW_UNAUTHORIZED', 'PIN not verified');
     expect(err.statusWord).toBe(0x9c06);
     expect(err.code).toBe('SW_UNAUTHORIZED');
     expect(err.message).toBe('PIN not verified');
-    expect(err.name).toBe('SolanaCardError');
+    expect(err.name).toBe('TapiocaCardError');
   });
 
   it('stores remainingAttempts when provided', () => {
-    const err = new SolanaCardError(0x63c3, 'SW_PIN_FAILED', 'failed', 3);
+    const err = new TapiocaCardError(0x63c3, 'SW_PIN_FAILED', 'failed', 3);
     expect(err.remainingAttempts).toBe(3);
   });
 
   it('is an instance of Error', () => {
-    const err = new SolanaCardError(0x9000, 'OK', 'ok');
+    const err = new TapiocaCardError(0x9000, 'OK', 'ok');
     expect(err).toBeInstanceOf(Error);
   });
 });
@@ -85,11 +85,11 @@ describe('checkResponse', () => {
     expect(() => checkResponse(0xff, 0x00, 0xff00)).not.toThrow();
   });
 
-  it('throws SolanaCardError on unexpected SW', () => {
-    expect(() => checkResponse(0x9c, 0x06)).toThrow(SolanaCardError);
+  it('throws TapiocaCardError on unexpected SW', () => {
+    expect(() => checkResponse(0x9c, 0x06)).toThrow(TapiocaCardError);
   });
 
   it('throws even if SW matches a known code but is not 9000 or allowed', () => {
-    expect(() => checkResponse(0x63, 0xc3)).toThrow(SolanaCardError);
+    expect(() => checkResponse(0x63, 0xc3)).toThrow(TapiocaCardError);
   });
 });

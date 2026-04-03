@@ -1,9 +1,9 @@
 /**
- * SolanaCard — main public API class.
+ * TapiocaCard — main public API class.
  *
  */
 import { Platform } from 'react-native';
-import { SecureChannel } from 'solana-card-sdk';
+import { SecureChannel } from 'tapioca-card-sdk';
 import {
   isNfcSupported,
   startConnection,
@@ -23,7 +23,7 @@ import {
   LABEL_MAX_SIZE,
   SIGN_CHUNK_SIZE,
 } from './constants';
-import { SolanaCardError, checkResponse, mapErrorCode } from './errors';
+import { TapiocaCardError, checkResponse, mapErrorCode } from './errors';
 import {
   sendAPDU,
   sendSecureAPDU,
@@ -33,13 +33,13 @@ import {
 import {
   APDUCommand,
   APDUResponse,
-  SolanaCardStatus,
+  TapiocaCardStatus,
   SecureChannelInitResponse,
 } from './types';
 
-export class SolanaCard {
+export class TapiocaCard {
   private secureChannel: SecureChannel;
-  private status: SolanaCardStatus | null = null;
+  private status: TapiocaCardStatus | null = null;
   private pinVerified = false;
   private _authentikeyBytes: Uint8Array | null = null;
 
@@ -130,7 +130,7 @@ export class SolanaCard {
   /**
    * Fetch the card status (no authentication required).
    */
-  async getStatus(): Promise<SolanaCardStatus> {
+  async getStatus(): Promise<TapiocaCardStatus> {
     const resp = await sendAPDU({
       cla: CLA,
       ins: INS.GET_STATUS,
@@ -155,7 +155,7 @@ export class SolanaCard {
   /**
    * Return cached status, fetching from card if not yet cached.
    */
-  async getCachedStatus(): Promise<SolanaCardStatus> {
+  async getCachedStatus(): Promise<TapiocaCardStatus> {
     if (this.status) return this.status;
     return this.getStatus();
   }
@@ -265,7 +265,7 @@ export class SolanaCard {
    * Automatically uses secure channel if established.
    *
    * @param pin PIN string
-   * @throws SolanaCardError with remainingAttempts on wrong PIN
+   * @throws TapiocaCardError with remainingAttempts on wrong PIN
    */
   async verifyPIN(pin: string): Promise<void> {
     const pinBytes = this.encodePin(pin);
@@ -317,7 +317,7 @@ export class SolanaCard {
    */
   async withPINVerification<T>(operation: () => Promise<T>): Promise<T> {
     if (!this.pinVerified) {
-      throw new SolanaCardError(
+      throw new TapiocaCardError(
         0x9c06,
         'SW_UNAUTHORIZED',
         'PIN not verified — call verifyPIN() first'
@@ -556,7 +556,7 @@ export class SolanaCard {
    * Get comprehensive card capabilities and session state.
    */
   async getCapabilities(): Promise<{
-    status: SolanaCardStatus;
+    status: TapiocaCardStatus;
     secureChannelActive: boolean;
     pinVerified: boolean;
     authentikeyAvailable: boolean;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { APPLET_AID, CLA, INS, SIGN_P1, SOLANA_PATH, SECURE_CHANNEL_REQUIRED_INS } from '../solana/constants';
+import { APPLET_AID, CLA, INS, SIGN_P1, SOLANA_PATH, SECURE_CHANNEL_REQUIRED_INS } from '../tapioca-card/constants';
 
 describe('constants', () => {
   it('APPLET_AID is number[] spelling "Solana\\0"', () => {

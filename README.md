@@ -1,14 +1,14 @@
-# solana-card-react-native
+# tapioca-card-react-native
 
-React Native NFC client for the **SolanaApplet** JavaCard hardware wallet.
+React Native NFC client for the **TapiocaApplet** JavaCard hardware wallet.
 
-Wraps [`solana-card-sdk`](../solana-card-sdk) with React Native NFC plumbing (via [`react-native-nfc-manager`](https://github.com/revtel/react-native-nfc-manager)) and mirrors the API conventions of [`satochip-react-native`](https://github.com/Toporin/satochip-react-native).
+Wraps [`tapioca-card-sdk`](https://github.com/autumn8/tapioca-card-sdk) with React Native NFC plumbing (via [`react-native-nfc-manager`](https://github.com/revtel/react-native-nfc-manager)) and mirrors the API conventions of [`satochip-react-native`](https://github.com/Toporin/satochip-react-native).
 
 ---
 
 ## Why a separate package?
 
-`solana-card-sdk` is transport-agnostic — it has no knowledge of NFC, PC/SC, or any platform API. This package wires it to `react-native-nfc-manager`'s IsoDep handler and adds:
+`tapioca-card-sdk` is transport-agnostic — it has no knowledge of NFC, PC/SC, or any platform API. This package wires it to `react-native-nfc-manager`'s IsoDep handler and adds:
 
 - Platform-aware session lifecycle (`nfcWrapper`)
 - iOS NFC alert message helpers
@@ -28,7 +28,7 @@ npm install
 ## Usage
 
 ```bash
-npm install solana-card-react-native react-native-nfc-manager
+npm install tapioca-card-react-native react-native-nfc-manager
 ```
 
 ### Android
@@ -46,7 +46,7 @@ In `Info.plist`:
 
 ```xml
 <key>NFCReaderUsageDescription</key>
-<string>Used to communicate with your Solana hardware wallet.</string>
+<string>Used to communicate with your Tapioca hardware wallet.</string>
 <key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
 <array>
   <string>536F6C616E6100</string>
@@ -60,9 +60,9 @@ Enable the **Near Field Communication Tag Reading** capability in Xcode (Signing
 ## Quick Start
 
 ```ts
-import { SolanaCard } from 'solana-card-react-native';
+import { TapiocaCard } from 'tapioca-card-react-native';
 
-const card = new SolanaCard();
+const card = new TapiocaCard();
 
 // Wrap all card operations — handles NFC session lifecycle automatically
 const pubkey = await card.nfcWrapper(async () => {
@@ -76,10 +76,10 @@ const pubkey = await card.nfcWrapper(async () => {
 
 ## API Reference
 
-### `SolanaCard`
+### `TapiocaCard`
 
 ```ts
-const card = new SolanaCard();
+const card = new TapiocaCard();
 ```
 
 One instance per app is sufficient. State (secure channel, PIN verification, cached status) is reset on each `selectApplet()` / `nfcWrapper()` call.
@@ -136,14 +136,14 @@ await card.nfcWrapper(async () => {
 
 ##### `selectApplet(): Promise<void>`
 
-SELECT the SolanaApplet by AID. Resets the secure channel, PIN state, and cached status. Called automatically by `nfcWrapper` and `startNfcSession`.
+SELECT the TapiocaApplet by AID. Resets the secure channel, PIN state, and cached status. Called automatically by `nfcWrapper` and `startNfcSession`.
 
-##### `getStatus(): Promise<SolanaCardStatus>`
+##### `getStatus(): Promise<TapiocaCardStatus>`
 
 Read card state. No authentication required.
 
 ```ts
-interface SolanaCardStatus {
+interface TapiocaCardStatus {
   protocol_version: number; // (major << 8) | minor
   applet_version: number; // (major << 8) | minor
   pin_tries_left: number;
@@ -156,7 +156,7 @@ interface SolanaCardStatus {
 }
 ```
 
-##### `getCachedStatus(): Promise<SolanaCardStatus>`
+##### `getCachedStatus(): Promise<TapiocaCardStatus>`
 
 Returns cached status from the last `getStatus()` call; fetches fresh if not yet cached.
 
@@ -182,7 +182,7 @@ True if a seed has been imported. Uses cached status.
 await card.setup(pin: string, puk: string): Promise<void>
 ```
 
-Sets PIN and PUK (4–16 character strings). Can only be called once. Throws `SolanaCardError` with code `SW_SETUP_ALREADY_DONE` if already run.
+Sets PIN and PUK (4–16 character strings). Can only be called once. Throws `TapiocaCardError` with code `SW_SETUP_ALREADY_DONE` if already run.
 
 ---
 
@@ -229,7 +229,7 @@ Authenticate for the current session. Must be called after every `selectApplet()
 try {
   await card.verifyPIN('1234');
 } catch (err) {
-  if (err instanceof SolanaCardError && err.remainingAttempts !== undefined) {
+  if (err instanceof TapiocaCardError && err.remainingAttempts !== undefined) {
     console.warn(`Wrong PIN — ${err.remainingAttempts} attempts remaining`);
   }
 }
@@ -327,12 +327,12 @@ Wipes PIN, PUK, seed, label, and secure channel state. Requires PIN verified. Th
 
 ---
 
-### `SolanaCardError`
+### `TapiocaCardError`
 
 Thrown when the card returns a non-9000 status word.
 
 ```ts
-class SolanaCardError extends Error {
+class TapiocaCardError extends Error {
   readonly statusWord: number; // e.g. 0x63C3
   readonly code: string; // e.g. 'SW_PIN_FAILED'
   readonly remainingAttempts?: number; // set for wrong-PIN responses
@@ -364,7 +364,7 @@ import {
   SOLANA_PATH,
   CLA,
   APPLET_AID,
-} from 'solana-card-react-native';
+} from 'tapioca-card-react-native';
 ```
 
 | Export                        | Value                                                  |
@@ -398,11 +398,11 @@ src/
   nfc/
     index.ts                isNfcSupported, startConnection, closeConnection,
                             setiOSMessage, setiOSError, transceive
-  solana/
-    protocol.ts             SolanaCard class
+  tapioca-card/
+    protocol.ts             TapiocaCard class
     apduSecure.ts           buildAPDU, parseAPDUResponse, sendAPDU, sendSecureAPDU
-    errors.ts               SolanaCardError, mapErrorCode, checkResponse
-    types.ts                APDUCommand, APDUResponse, SolanaCardStatus
+    errors.ts               TapiocaCardError, mapErrorCode, checkResponse
+    types.ts                APDUCommand, APDUResponse, TapiocaCardStatus
     constants.ts            APPLET_AID, CLA, INS, SIGN_P1, SOLANA_PATH, ...
   __mocks__/
     react-native.ts         Test stub (Platform)
@@ -415,7 +415,7 @@ src/
 examples/
   basic-status.tsx          Minimal: tap → read status
   setup-and-seed.tsx        Full onboarding: setup + import seed + get pubkey
-  sign-transaction.tsx      Complete: secure channel + sign + devnet broadcast
+  sign-transaction.tsx      Complete: secure channel + sign + broadcast
 ```
 
 ---
@@ -435,14 +435,14 @@ npm run build    # Compile to dist/
 
 Test files and what they cover:
 
-| File                 | What it covers                                                    |
-| -------------------- | ----------------------------------------------------------------- |
-| `errors.test.ts`     | `SolanaCardError`, `mapErrorCode` (all SW codes), `checkResponse` |
-| `types.test.ts`      | `APDUResponse` construction and `toString`                        |
-| `apduSecure.test.ts` | `buildAPDU`, `parseAPDUResponse`, `requiresSecureChannel`         |
-| `constants.test.ts`  | AID encoding, path values, SECURE_CHANNEL_REQUIRED_INS membership |
+| File                 | What it covers                                                     |
+| -------------------- | ------------------------------------------------------------------ |
+| `errors.test.ts`     | `TapiocaCardError`, `mapErrorCode` (all SW codes), `checkResponse` |
+| `types.test.ts`      | `APDUResponse` construction and `toString`                         |
+| `apduSecure.test.ts` | `buildAPDU`, `parseAPDUResponse`, `requiresSecureChannel`          |
+| `constants.test.ts`  | AID encoding, path values, SECURE_CHANNEL_REQUIRED_INS membership  |
 
-The `SolanaCard` class itself (`protocol.ts`) depends on `react-native` platform detection and `react-native-nfc-manager` transceive — it is integration-tested in the examples rather than unit-tested.
+The `TapiocaCard` class itself (`protocol.ts`) depends on `react-native` platform detection and `react-native-nfc-manager` transceive — it is integration-tested in the examples rather than unit-tested.
 
 ---
 
@@ -460,18 +460,12 @@ See [`examples/`](examples/) for complete React Native screen implementations:
 
 ## Related Packages
 
-| Package                                                         | Description                               |
-| --------------------------------------------------------------- | ----------------------------------------- |
-| [`solana-card-sdk`](../solana-card-sdk)                         | Transport-agnostic SDK (Node.js, browser) |
-| [`SolanaApplet`](../src/org/tapioca/solana/)                    | JavaCard applet source                    |
-| [`REACT_NATIVE_INTEGRATION.md`](../REACT_NATIVE_INTEGRATION.md) | Full protocol reference for integrators   |
+| Package                                                           | Description                               |
+| ----------------------------------------------------------------- | ----------------------------------------- |
+| [`tapioca-card-sdk`](https://github.com/autumn8/tapioca-card-sdk) | Transport-agnostic SDK (Node.js, browser) |
 
 ---
 
 ## License
 
 AGPL-3.0
-
-## TODO
-
-- Change `solana-card-sdk` dependency from file to git project.

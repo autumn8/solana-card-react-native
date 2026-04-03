@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { APDUResponse } from '../solana/types';
+import { APDUResponse } from '../tapioca-card/types';
 
 describe('APDUResponse', () => {
   it('computes statusWord from sw1 and sw2', () => {

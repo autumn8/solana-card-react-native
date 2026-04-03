@@ -1,7 +1,7 @@
 {
-  "name": "solana-card-react-native",
+  "name": "tapioca-card-react-native",
   "version": "0.1.0",
-  "description": "React Native NFC client for the SolanaApplet JavaCard hardware wallet",
+  "description": "React Native NFC client for the TapiocaApplet JavaCard hardware wallet",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -13,7 +13,7 @@
     "dist"
   ],
   "dependencies": {
-    "solana-card-sdk": "file:../solana-card-sdk"
+    "tapioca-card-sdk": "github:autumn8/tapioca-card-sdk"
   },
   "peerDependencies": {
     "react-native": ">=0.60.0",

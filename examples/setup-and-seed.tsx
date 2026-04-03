@@ -11,9 +11,9 @@
  */
 import React, { useState, useCallback } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, Alert, ScrollView } from 'react-native';
-import { SolanaCard, SolanaCardError } from 'solana-card-react-native';
+import { TapiocaCard, TapiocaCardError } from 'tapioca-card-react-native';
 
-const card = new SolanaCard();
+const card = new TapiocaCard();
 
 export default function SetupAndSeedScreen() {
   const [pin, setPin] = useState('1234');

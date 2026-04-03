@@ -33,7 +33,7 @@ export class APDUResponse {
 }
 
 /** Card status returned by INS_GET_STATUS. */
-export interface SolanaCardStatus {
+export interface TapiocaCardStatus {
   protocol_version: number;
   applet_version: number;
   pin_tries_left: number;

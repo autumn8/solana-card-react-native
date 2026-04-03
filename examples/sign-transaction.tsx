@@ -21,9 +21,9 @@ import {
   LAMPORTS_PER_SOL,
 } from '@solana/web3.js';
 import bs58 from 'bs58';
-import { SolanaCard, SolanaCardError } from 'solana-card-react-native';
+import { TapiocaCard, TapiocaCardError } from 'tapioca-card-react-native';
 
-const card = new SolanaCard();
+const card = new TapiocaCard();
 const RPC_URL = 'https://api.devnet.solana.com';
 
 export default function SignTransactionScreen() {
@@ -58,7 +58,7 @@ export default function SignTransactionScreen() {
           await card.verifyPIN(pin);
           addLog('  PIN OK.');
         } catch (err) {
-          if (err instanceof SolanaCardError && err.remainingAttempts !== undefined) {
+          if (err instanceof TapiocaCardError && err.remainingAttempts !== undefined) {
             addLog(`  Wrong PIN! ${err.remainingAttempts} attempts remaining.`);
           }
           throw err;

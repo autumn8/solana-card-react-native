@@ -10,7 +10,10 @@
     "skipLibCheck": true,
     "outDir": "dist",
     "rootDir": ".",
-    "jsx": "react-native"
+    "jsx": "react-native",
+    "paths": {
+      "tapioca-card-react-native": ["./index.ts"]
+    }
   },
-  "include": ["index.ts", "src", "types.d.ts"]
+  "include": ["index.ts", "src", "examples", "types.d.ts"]
 }

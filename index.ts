@@ -1,13 +1,17 @@
 /**
- * solana-card-react-native — React Native NFC client for the SolanaApplet.
+ * tapioca-card-react-native — React Native NFC client for the TapiocaApplet.
  *
  */
-export { SolanaCard, SolanaCardError, APDUResponse } from './src/solana';
+export {
+  TapiocaCard,
+  TapiocaCardError,
+  APDUResponse,
+} from './src/tapioca-card';
 export type {
   APDUCommand,
-  SolanaCardStatus,
+  TapiocaCardStatus,
   SecureChannelInitResponse,
-} from './src/solana';
+} from './src/tapioca-card';
 export {
   isNfcSupported,
   startConnection,
@@ -21,4 +25,4 @@ export {
   SIGN_P1,
   CLA,
   APPLET_AID,
-} from './src/solana/constants';
+} from './src/tapioca-card/constants';

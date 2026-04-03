@@ -2,8 +2,8 @@
  * Error types.
  */
 
-/** Base error for Solana card operations. */
-export class SolanaCardError extends Error {
+/** Base error for Tapioca card operations. */
+export class TapiocaCardError extends Error {
   /** Raw 2-byte status word from the card. */
   readonly statusWord: number;
   /** Human-readable error code name. */
@@ -18,7 +18,7 @@ export class SolanaCardError extends Error {
     remainingAttempts?: number
   ) {
     super(message);
-    this.name = 'SolanaCardError';
+    this.name = 'TapiocaCardError';
     this.statusWord = statusWord;
     this.code = code;
     this.remainingAttempts = remainingAttempts;
@@ -33,14 +33,14 @@ export class UninitializedSecureChannelError extends Error {
   }
 }
 
-/** Map a status word to a named SolanaCardError. */
-export function mapErrorCode(sw1: number, sw2: number): SolanaCardError {
+/** Map a status word to a named TapiocaCardError. */
+export function mapErrorCode(sw1: number, sw2: number): TapiocaCardError {
   const sw = (sw1 << 8) | sw2;
 
   // PIN/PUK failure: 0x63Cx where x = remaining tries
   if (sw1 === 0x63 && (sw2 & 0xf0) === 0xc0) {
     const remaining = sw2 & 0x0f;
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_PIN_FAILED',
       `PIN/PUK verification failed — ${remaining} attempts remaining`,
@@ -73,68 +73,68 @@ export function mapErrorCode(sw1: number, sw2: number): SolanaCardError {
   };
 
   const entry = map[sw];
-  if (entry) return new SolanaCardError(sw, entry[0], entry[1]);
+  if (entry) return new TapiocaCardError(sw, entry[0], entry[1]);
 
   // Diagnostic codes from the on-card try/catch handlers
   if (sw >= 0x9c50 && sw <= 0x9c5f) {
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_CRYPTO_EXCEPTION_DECRYPT',
       `CryptoException during SC decrypt (reason=${sw & 0x0f})`
     );
   }
   if (sw >= 0x9c70 && sw <= 0x9c7f) {
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_CRYPTO_EXCEPTION_DISPATCH',
       `CryptoException during command dispatch (reason=${sw & 0x0f})`
     );
   }
   if (sw === 0x9c60)
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_ARRAY_OOB_DECRYPT',
       'ArrayIndexOutOfBounds in SC decrypt'
     );
   if (sw === 0x9c61)
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_NULL_PTR_DECRYPT',
       'NullPointerException in SC decrypt'
     );
   if (sw === 0x9c80)
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_ARRAY_OOB_DISPATCH',
       'ArrayIndexOutOfBounds in command dispatch'
     );
   if (sw === 0x9c81)
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_NULL_PTR_DISPATCH',
       'NullPointerException in command dispatch'
     );
   if (sw === 0x9c6f)
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_UNKNOWN_DECRYPT',
       'Unknown exception in SC decrypt'
     );
   if (sw === 0x9c8f)
-    return new SolanaCardError(
+    return new TapiocaCardError(
       sw,
       'SW_UNKNOWN_DISPATCH',
       'Unknown exception in command dispatch'
     );
 
-  return new SolanaCardError(
+  return new TapiocaCardError(
     sw,
     'SW_UNKNOWN',
     `Unknown error: 0x${sw.toString(16).toUpperCase().padStart(4, '0')}`
   );
 }
 
-/** Throw a SolanaCardError if SW !== 0x9000 (and not an expected special SW). */
+/** Throw a TapiocaCardError if SW !== 0x9000 (and not an expected special SW). */
 export function checkResponse(
   sw1: number,
   sw2: number,

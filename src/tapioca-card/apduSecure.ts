@@ -5,7 +5,7 @@
  * - sendAPDU: raw NFC transceive
  * - sendSecureAPDU: transparent encryption/decryption when SC is active
  */
-import { SecureChannel } from 'solana-card-sdk';
+import { SecureChannel } from 'tapioca-card-sdk';
 import { transceive } from '../nfc';
 import { CLA, INS, SECURE_CHANNEL_REQUIRED_INS } from './constants';
 import { checkResponse } from './errors';

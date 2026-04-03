@@ -6,12 +6,12 @@
  */
 import React, { useState, useCallback } from 'react';
 import { View, Text, Button, StyleSheet, Alert } from 'react-native';
-import { SolanaCard, SolanaCardStatus } from 'solana-card-react-native';
+import { TapiocaCard, TapiocaCardStatus } from 'tapioca-card-react-native';
 
-const card = new SolanaCard();
+const card = new TapiocaCard();
 
 export default function BasicStatusScreen() {
-  const [status, setStatus] = useState<SolanaCardStatus | null>(null);
+  const [status, setStatus] = useState<TapiocaCardStatus | null>(null);
   const [loading, setLoading] = useState(false);
 
   const readStatus = useCallback(async () => {
@@ -30,7 +30,7 @@ export default function BasicStatusScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Solana Card Status</Text>
+      <Text style={styles.title}>Tapioca Card Status</Text>
 
       <Button
         title={loading ? 'Scanning...' : 'Tap Card to Read Status'}

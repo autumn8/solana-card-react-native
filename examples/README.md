@@ -1,6 +1,6 @@
 # Examples
 
-Complete React Native screen examples for `solana-card-react-native`.
+Complete React Native screen examples for `tapioca-card-react-native`.
 
 Each file is a self-contained screen component you can drop into an Expo or bare React Native app.
 
@@ -8,10 +8,10 @@ Each file is a self-contained screen component you can drop into an Expo or bare
 
 ## Files
 
-| File | What it demonstrates |
-|------|----------------------|
-| [`basic-status.tsx`](./basic-status.tsx) | Simplest interaction: tap → read card status |
-| [`setup-and-seed.tsx`](./setup-and-seed.tsx) | Full onboarding: setup, secure channel, PIN, seed import, public key |
+| File                                             | What it demonstrates                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------ |
+| [`basic-status.tsx`](./basic-status.tsx)         | Simplest interaction: tap → read card status                                   |
+| [`setup-and-seed.tsx`](./setup-and-seed.tsx)     | Full onboarding: setup, secure channel, PIN, seed import, public key           |
 | [`sign-transaction.tsx`](./sign-transaction.tsx) | Complete signing flow: build SOL transfer → sign on card → broadcast to devnet |
 
 ---
@@ -20,7 +20,7 @@ Each file is a self-contained screen component you can drop into an Expo or bare
 
 ```bash
 # Core
-npm install solana-card-react-native react-native-nfc-manager
+npm install tapioca-card-react-native react-native-nfc-manager
 
 # For sign-transaction example
 npm install @solana/web3.js bs58
@@ -62,13 +62,13 @@ Also enable **Near Field Communication Tag Reading** in Xcode → Signing & Capa
 All examples follow the same structure using `nfcWrapper`:
 
 ```ts
-const card = new SolanaCard();
+const card = new TapiocaCard();
 
 // nfcWrapper handles: check NFC → start session → select applet → run → close session
 const result = await card.nfcWrapper(async () => {
-  await card.initSecureChannel();   // ECDH key exchange (~300ms)
-  await card.verifyPIN('1234');      // Authenticate
-  return card.signTransaction(msg);  // Perform operation
+  await card.initSecureChannel(); // ECDH key exchange (~300ms)
+  await card.verifyPIN('1234'); // Authenticate
+  return card.signTransaction(msg); // Perform operation
 });
 ```
 
@@ -114,13 +114,13 @@ Complete signing flow:
 
 Operations that involve on-card computation are slow by design (hardware crypto engine):
 
-| Operation | Typical time |
-|-----------|-------------|
-| `initSecureChannel()` | ~300ms |
-| `verifyPIN()` | ~200ms |
-| `importSeed()` | ~2,700ms |
-| `getPublicKey()` | ~2,700ms |
-| `signTransaction()` | ~4,200ms |
+| Operation             | Typical time |
+| --------------------- | ------------ |
+| `initSecureChannel()` | ~300ms       |
+| `verifyPIN()`         | ~200ms       |
+| `importSeed()`        | ~2,700ms     |
+| `getPublicKey()`      | ~2,700ms     |
+| `signTransaction()`   | ~4,200ms     |
 
 Set iOS NFC sheet messages accordingly so users know the card needs to stay held:
 

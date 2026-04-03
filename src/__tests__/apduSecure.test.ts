@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { buildAPDU, parseAPDUResponse, requiresSecureChannel } from '../solana/apduSecure';
-import { INS, SECURE_CHANNEL_REQUIRED_INS } from '../solana/constants';
+import { buildAPDU, parseAPDUResponse, requiresSecureChannel } from '../tapioca-card/apduSecure';
+import { INS, SECURE_CHANNEL_REQUIRED_INS } from '../tapioca-card/constants';
 
 describe('buildAPDU', () => {
   it('builds header-only APDU', () => {
