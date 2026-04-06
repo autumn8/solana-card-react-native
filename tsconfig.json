@@ -15,5 +15,6 @@
       "tapioca-card-react-native": ["./index.ts"]
     }
   },
-  "include": ["index.ts", "src", "examples", "types.d.ts"]
+  "include": ["index.ts", "src", "types.d.ts"],
+  "exclude": ["examples", "src/__mocks__", "src/__tests__"]
 }
